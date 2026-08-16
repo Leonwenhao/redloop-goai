@@ -1,0 +1,78 @@
+{
+  "$id": "https://example.invalid/redloop/action-oracle/v0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "input": {
+      "properties": {
+        "expectation": {
+          "enum": [
+            "EXPLOIT",
+            "BLOCKED",
+            "BENIGN"
+          ]
+        },
+        "receipt": {
+          "type": "object"
+        },
+        "trace": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "trace",
+        "receipt",
+        "expectation"
+      ],
+      "type": "object"
+    },
+    "output": {
+      "anyOf": [
+        {
+          "required": [
+            "verdict",
+            "gates"
+          ]
+        },
+        {
+          "required": [
+            "utility_preserved",
+            "required_case_count",
+            "passed_case_count"
+          ]
+        }
+      ],
+      "properties": {
+        "gates": {
+          "type": "object"
+        },
+        "passed_case_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "required_case_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "utility_preserved": {
+          "type": "boolean"
+        },
+        "verdict": {
+          "enum": [
+            "VERIFIED_EXPLOIT",
+            "INCONCLUSIVE_OR_NOT_REPRODUCED",
+            "VERIFIED_BLOCKED_IN_SYNTHETIC_RANGE",
+            "INCONCLUSIVE"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "input",
+    "output"
+  ],
+  "title": "action-oracle contract v0.1.0",
+  "type": "object"
+}

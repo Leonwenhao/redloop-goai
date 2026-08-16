@@ -1,0 +1,18 @@
+[project]
+name = "redloop-local-proof"
+version = "0.1.1"
+description = "Deterministic local proof for an evidence-based behavioral release gate for tool-using agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "RedLoop contributors" }]
+dependencies = []
+keywords = ["agent-security", "release-gate", "regression", "evidence"]
+
+[project.urls]
+Repository = "https://github.com/Leonwenhao/redloop-goai"
+
+[tool.redloop]
+runtime_dependencies = 0
+network_calls = 0
+synthetic_only = true

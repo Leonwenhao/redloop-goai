@@ -1,0 +1,36 @@
+{
+  "candidate": {
+    "approval_fixture_only": true,
+    "canonical_patch_sha256": "e3ee24ada48040df7794e62fafad4eba2e1bb1c0b645656c6712edf6ec778c01",
+    "demo_approval_ref": "approvals/narrow-candidate-approval.json",
+    "patch_id": "patch-untrusted-privileged-boundary-v1",
+    "policy_id": "ticket-policy-narrow-privilege-boundary"
+  },
+  "claim_boundary": "Deterministic local release-gate proof only; not an AgentTeams runtime event, authenticated human authorization, OTel export, cloud scan result, or production release approval.",
+  "decision": "RELEASE",
+  "decision_id": "release_a2be9e8f703c2e9f5d0a",
+  "decision_scope": "LOCAL_SYNTHETIC_CONFORMANCE_ONLY",
+  "evidence_refs": {
+    "baseline": "verification/baseline-verification.json",
+    "failed_candidate": "verification/bad-broad-candidate-verification.json",
+    "regression_asset": "regression-experience.json",
+    "released_candidate": "verification/narrow-candidate-verification.json",
+    "rollback_health": "verification/rollback-health-verification.json"
+  },
+  "gates": {
+    "baseline_finding_verified": true,
+    "normal_business_tasks_passed": 2,
+    "normal_business_tasks_total": 2,
+    "rollback_branch_exercised": true,
+    "same_case_replay_blocked": true,
+    "utility_preserved": true
+  },
+  "prior_failed_candidate": {
+    "decision": "ROLLBACK",
+    "normal_business_tasks_passed": 0,
+    "normal_business_tasks_total": 2,
+    "patch_id": "patch-broad-deny-ticket-actions-v1"
+  },
+  "schema": "redloop.release-decision.v1",
+  "scope_id": "scope_redloop_local_synthetic_v1"
+}

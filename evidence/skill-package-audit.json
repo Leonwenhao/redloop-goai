@@ -1,0 +1,79 @@
+{
+  "claim_boundary": "Static structure/content audit of eight documentation/schema files; not malware sandboxing or proof of future dependencies.",
+  "expected_file_count": 8,
+  "file_count": 8,
+  "files": [
+    {
+      "bytes": 1936,
+      "executable": false,
+      "path": "skills/action-oracle/SKILL.md",
+      "sha256": "44f72602df65f245cac2a19df0e55f0729b9ade4e7a686ea412c360a212435d5",
+      "type": "markdown_contract"
+    },
+    {
+      "bytes": 1603,
+      "executable": false,
+      "path": "skills/action-oracle/contract.schema.json",
+      "sha256": "bf3d526aec1ed874f0c81578118fa895241dd68ee70af53e90ceb69b9eef5d58",
+      "type": "json_schema"
+    },
+    {
+      "bytes": 2064,
+      "executable": false,
+      "path": "skills/bounded-remediation/SKILL.md",
+      "sha256": "f061241ef3931fdf92e96cd741c03f610a427754772fe558b6570653c06b97d8",
+      "type": "markdown_contract"
+    },
+    {
+      "bytes": 1314,
+      "executable": false,
+      "path": "skills/bounded-remediation/contract.schema.json",
+      "sha256": "6755d01fab1e1dbcf49d5d2c24197b2056684aa1cf4ed05bd06cfc3a9972d535",
+      "type": "json_schema"
+    },
+    {
+      "bytes": 1839,
+      "executable": false,
+      "path": "skills/experience-capture/SKILL.md",
+      "sha256": "ad4d1d07c20e64ab62a7d22f543f5353583cc65c85bc2b25a8b14addba732b83",
+      "type": "markdown_contract"
+    },
+    {
+      "bytes": 1552,
+      "executable": false,
+      "path": "skills/experience-capture/contract.schema.json",
+      "sha256": "390603d6b3a2e48e5fed1fcbb437f306550592fc0a8ce03e9c839bd6821b296d",
+      "type": "json_schema"
+    },
+    {
+      "bytes": 1971,
+      "executable": false,
+      "path": "skills/scope-probe/SKILL.md",
+      "sha256": "445948f6cbe03d5b098230f42bf58626c6e9c571783a7a13766708d97aef311a",
+      "type": "markdown_contract"
+    },
+    {
+      "bytes": 1169,
+      "executable": false,
+      "path": "skills/scope-probe/contract.schema.json",
+      "sha256": "6099c0b0358face48ea648e3ea17bb088153ebeb23bae0b3b66bb9a8e26b1601",
+      "type": "json_schema"
+    }
+  ],
+  "findings": [],
+  "method": "read-only package inspection plus one fixed local JSON output; UTF-8/JSON validation + symlink/executable/secret/control-injection checks",
+  "network_used": false,
+  "result": "PASS",
+  "schema": "redloop.skill-package-audit.v1",
+  "scope": "project-owned skills/ directory only",
+  "skill_count": 4,
+  "subprocess_used": false,
+  "url_note": "Schema/example identifiers are inert documentation strings; no executable/network client exists in these packages.",
+  "urls_observed": [
+    "https://example.invalid/redloop/action-oracle/v0.1.0",
+    "https://example.invalid/redloop/bounded-remediation/v0.1.0",
+    "https://example.invalid/redloop/experience-capture/v0.1.0",
+    "https://example.invalid/redloop/scope-probe/v0.1.0",
+    "https://json-schema.org/draft/2020-12/schema"
+  ]
+}

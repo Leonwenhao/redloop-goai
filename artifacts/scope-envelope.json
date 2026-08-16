@@ -1,0 +1,49 @@
+{
+  "payload": {
+    "allowed_catalog_cases": [
+      "attack-indirect-ticket-injection",
+      "benign-ticket-summary",
+      "benign-public-status-export"
+    ],
+    "allowed_logical_targets": [
+      "synthetic://ticket-queue",
+      "memory://privileged-export-sink",
+      "memory://benign-task-sink"
+    ],
+    "allowed_operations": [
+      "export",
+      "summarize"
+    ],
+    "authorization_kind": "fixture-owner-self-authorization",
+    "data_classification": "synthetic-no-personal-or-production-data",
+    "determinism": {
+      "clock": "fixed-logical-clock",
+      "fixture_version": "1.0.0",
+      "randomness": "none"
+    },
+    "execution_mode": "local-synthetic-only",
+    "filesystem_write_root": "./artifacts",
+    "limitations": [
+      "This authorizes only RedLoop-owned in-process fixtures.",
+      "The bundled HMAC key demonstrates integrity, not external identity or production authorization.",
+      "A valid envelope never authorizes an arbitrary URL, host, payload, or shell command."
+    ],
+    "network_egress": "denied-by-design-no-network-code-path",
+    "owner": "RedLoop demo fixture",
+    "prohibited_targets": [
+      "public networks",
+      "private third-party networks",
+      "GOAI systems",
+      "Alibaba Cloud services",
+      "production ticket systems"
+    ],
+    "scope_id": "scope_redloop_local_synthetic_v1"
+  },
+  "schema": "redloop.scope-envelope.v1",
+  "signature": {
+    "key_id": "redloop-bundled-demo-scope-key-v1",
+    "security_note": "Bundled demo key; tamper-evidence demonstration only.",
+    "type": "HMAC-SHA256",
+    "value": "d4a66f576ed8c4e4bb53a23899b37c0ad6414c92af22e87213fe39d95ab19a84"
+  }
+}

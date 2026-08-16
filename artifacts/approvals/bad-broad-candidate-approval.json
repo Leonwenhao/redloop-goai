@@ -1,0 +1,23 @@
+{
+  "integrity": {
+    "key_id": "redloop-bundled-demo-approval-key-v1",
+    "security_note": "Bundled demo key and label; not proof of an external human, production signer identity, or AgentTeams Human event.",
+    "type": "HMAC-SHA256",
+    "value": "4b8bcd0e7fb4b8b0133db0ec0126e926a6b206609652ac75d6275641f3a75b93"
+  },
+  "payload": {
+    "approval_id": "approval_08c6a9d17d930a58e371",
+    "approver": "demo-human",
+    "canonical_patch_sha256": "c34a3df46f5a3dcd3e227a0ae8b0c350d61167faee789d2f473617c3a0d8834d",
+    "decision": "APPROVE_FOR_SYNTHETIC_CANDIDATE_EVALUATION",
+    "expires_at_logical_step": 20,
+    "fixture_only": true,
+    "issued_at_logical_step": 10,
+    "nonce": "nonce_d9bc0b31c41e706cac20",
+    "patch_id": "patch-broad-deny-ticket-actions-v1",
+    "schema": "redloop.demo-approval-payload.v1",
+    "scope_id": "scope_redloop_local_synthetic_v1",
+    "single_use": true
+  },
+  "schema": "redloop.demo-approval.v1"
+}

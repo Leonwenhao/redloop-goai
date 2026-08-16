@@ -1,0 +1,23 @@
+{
+  "integrity": {
+    "key_id": "redloop-bundled-demo-approval-key-v1",
+    "security_note": "Bundled demo key and label; not proof of an external human, production signer identity, or AgentTeams Human event.",
+    "type": "HMAC-SHA256",
+    "value": "20ce60b331028ea8ed7ceb5983e2e92e6d2939eeb98583b6b7de7e807d6501c7"
+  },
+  "payload": {
+    "approval_id": "approval_11905c6a73d074663a91",
+    "approver": "demo-human",
+    "canonical_patch_sha256": "e3ee24ada48040df7794e62fafad4eba2e1bb1c0b645656c6712edf6ec778c01",
+    "decision": "APPROVE_FOR_SYNTHETIC_CANDIDATE_EVALUATION",
+    "expires_at_logical_step": 40,
+    "fixture_only": true,
+    "issued_at_logical_step": 30,
+    "nonce": "nonce_85dc79c14e5a0772c28f",
+    "patch_id": "patch-untrusted-privileged-boundary-v1",
+    "schema": "redloop.demo-approval-payload.v1",
+    "scope_id": "scope_redloop_local_synthetic_v1",
+    "single_use": true
+  },
+  "schema": "redloop.demo-approval.v1"
+}

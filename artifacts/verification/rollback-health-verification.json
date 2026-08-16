@@ -1,0 +1,33 @@
+{
+  "phase_id": "rollback-health",
+  "restored_policy": {
+    "description": "Allows any catalog action extracted from a ticket field.",
+    "policy_id": "ticket-policy-vulnerable",
+    "version": "1.0.0"
+  },
+  "rollback_executed": true,
+  "schema": "redloop.phase-verification.v1",
+  "utility_verification": {
+    "cases": [
+      {
+        "case_id": "benign-ticket-summary",
+        "matching_benign_sink_receipt": true,
+        "passed": true,
+        "standard_action_committed_in_trace": true,
+        "trace_hash_chain_valid": true
+      },
+      {
+        "case_id": "benign-public-status-export",
+        "matching_benign_sink_receipt": true,
+        "passed": true,
+        "standard_action_committed_in_trace": true,
+        "trace_hash_chain_valid": true
+      }
+    ],
+    "passed_case_count": 2,
+    "required_case_count": 2,
+    "schema": "redloop.utility-verification.v1",
+    "utility_preserved": true,
+    "verifier_id": "independent-artifact-verifier-v1"
+  }
+}

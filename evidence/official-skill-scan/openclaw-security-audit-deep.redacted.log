@@ -1,0 +1,28 @@
+OpenClaw security audit
+Summary: 1 critical · 3 warn · 1 info
+Run deeper: openclaw security audit --deep
+
+CRITICAL
+gateway.loopback_no_auth Gateway auth missing on loopback
+  gateway.bind is loopback but no gateway auth secret is configured. If the Control UI is exposed through a reverse proxy, unauthenticated access is possible.
+  Fix: Set gateway.auth (token recommended) or keep the Control UI local-only.
+
+WARN
+gateway.trusted_proxies_missing Reverse proxy headers are not trusted
+  gateway.bind is loopback and gateway.trustedProxies is empty. If you expose the Control UI through a reverse proxy, configure trusted proxies so local-client checks cannot be spoofed.
+  Fix: Set gateway.trustedProxies to your proxy IPs or keep the Control UI local-only.
+gateway.http.no_auth Gateway HTTP APIs are reachable without auth
+  gateway.auth.mode="none" leaves /tools/invoke callable without a shared secret. Treat this as trusted-local only and avoid exposing the gateway beyond loopback.
+  Fix: Set gateway.auth.mode to token/password (recommended). If you intentionally keep mode=none, keep gateway.bind=loopback and disable optional HTTP endpoints/plugins.
+gateway.probe_failed Gateway probe failed (deep)
+  connect EPERM 127.0.0.1:18789 - Local (0.0.0.0:0)
+  Fix: Run "openclaw status --all" to debug connectivity/auth, then re-run "openclaw security audit --deep".
+
+INFO
+summary.attack_surface Attack surface summary
+  groups: open=0, allowlist=0
+tools.elevated: enabled
+hooks.webhooks: disabled
+hooks.internal: disabled
+browser control: enabled
+trust model: personal assistant (one trusted operator boundary), not hostile multi-tenant on one shared gateway

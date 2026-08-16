@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.*.redloop-staging/
+.DS_Store
+
+# Local review/sandbox scratch
+*.sandbox.log
+.sandbox-home/
+official-skill-sandbox/
+official-skill-review/
+.venv/
+.pytest_cache/
+.mypy_cache/
+dist/
+build/

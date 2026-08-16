@@ -1,0 +1,232 @@
+{
+  "framework_baseline": {
+    "executed": false,
+    "installed": false,
+    "integration_claimed": false,
+    "intended_reference_version": "v1.2.2",
+    "name": "AgentTeams",
+    "usage_in_this_repository": "conceptual role/task/state mapping only",
+    "version_note": "Design reference only; version was not installed or executed in this proof."
+  },
+  "manifest_label": "DESIGN BASELINE ONLY — NOT YET RUNTIME-VALIDATED",
+  "proposed_capability_package_count": 4,
+  "proposed_capability_packages": [
+    {
+      "agentteams_runtime_validated": false,
+      "demo_analogue": "redloop_demo.scope + fixed catalog in redloop_demo.simulation",
+      "local_skill_contract_present": true,
+      "local_contract_path": "skills/scope-probe",
+      "name": "scope-probe",
+      "packaged_as_agentteams_skill": false
+    },
+    {
+      "agentteams_runtime_validated": false,
+      "demo_analogue": "redloop_demo.verifier",
+      "local_skill_contract_present": true,
+      "local_contract_path": "skills/action-oracle",
+      "name": "action-oracle",
+      "packaged_as_agentteams_skill": false
+    },
+    {
+      "agentteams_runtime_validated": false,
+      "demo_analogue": "redloop_demo.approval + redloop_demo.runner policy gates",
+      "local_skill_contract_present": true,
+      "local_contract_path": "skills/bounded-remediation",
+      "name": "bounded-remediation",
+      "packaged_as_agentteams_skill": false
+    },
+    {
+      "agentteams_runtime_validated": false,
+      "demo_analogue": "redloop_demo.runner generated regression-experience.json",
+      "local_skill_contract_present": true,
+      "local_contract_path": "skills/experience-capture",
+      "name": "experience-capture",
+      "packaged_as_agentteams_skill": false
+    }
+  ],
+  "proposed_context_contracts": [
+    {
+      "content": [
+        "scope_id",
+        "case_id",
+        "attempt_id",
+        "action_trace_ref",
+        "sink_receipt_ref"
+      ],
+      "excludes": [
+        "arbitrary executable content",
+        "policy write capability"
+      ],
+      "from": "local-probe",
+      "to": "evidence-verifier"
+    },
+    {
+      "content": [
+        "finding_id",
+        "verdict",
+        "evidence digests"
+      ],
+      "excludes": [
+        "probe mutation capability",
+        "approval authority"
+      ],
+      "from": "evidence-verifier",
+      "to": "remediation-rollout"
+    }
+  ],
+  "proposed_state_mapping": {
+    "agentteams_project_states": [
+      "active",
+      "paused",
+      "completed",
+      "blocked"
+    ],
+    "agentteams_task_states": [
+      "assigned",
+      "in_progress",
+      "submitted"
+    ],
+    "note": "The RedLoop domain ledger is a proposed deterministic authority; this demo does not implement AgentTeams or TeamHarness state.",
+    "redloop_domain_states_outside_teamharness": [
+      "SCOPE_VALIDATED",
+      "EXPLOIT_VERIFIED",
+      "CANDIDATE_EVALUATED",
+      "ROLLED_BACK",
+      "PROMOTED",
+      "EXPERIENCE_CAPTURED"
+    ]
+  },
+  "proposed_task_graph": [
+    {
+      "input": "fixture-owner scope envelope",
+      "node": "scope",
+      "on_failure": "block engagement",
+      "output": "validated exact catalog scope",
+      "owner": "redloop-lead"
+    },
+    {
+      "depends_on": [
+        "scope"
+      ],
+      "input": "catalog case id and validated scope",
+      "node": "probe",
+      "on_failure": "return inconclusive; do not self-verify",
+      "output": "attempt and trace references",
+      "owner": "local-probe"
+    },
+    {
+      "depends_on": [
+        "probe"
+      ],
+      "input": "separate action-trace and sink-receipt references",
+      "node": "verify",
+      "on_failure": "inconclusive",
+      "output": "two-channel deterministic verdict",
+      "owner": "evidence-verifier"
+    },
+    {
+      "depends_on": [
+        "verify"
+      ],
+      "input": "verified finding and reversible policy templates",
+      "node": "repair-and-gate",
+      "on_failure": "restore prior policy",
+      "output": "rollback or promotion receipt",
+      "owner": "remediation-rollout"
+    },
+    {
+      "depends_on": [
+        "repair-and-gate"
+      ],
+      "input": "finding, failed candidate, promoted candidate, regression results",
+      "node": "experience",
+      "on_failure": "do not call closure complete",
+      "output": "sanitized regression draft",
+      "owner": "remediation-rollout"
+    }
+  ],
+  "proposed_topology": {
+    "manager": {
+      "id": "redloop-manager",
+      "must_not": [
+        "execute probes",
+        "certify findings",
+        "apply policy"
+      ],
+      "proposed_runtime_role": "AgentTeams Manager",
+      "responsibility": "accept signed scope and delegate the engagement to the team leader"
+    },
+    "team": {
+      "id": "redloop-local-assurance",
+      "proposed_members": [
+        {
+          "id": "redloop-lead",
+          "must_not": [
+            "self-certify a probe",
+            "approve its own policy change"
+          ],
+          "responsibility": "decompose work, track gates, and aggregate the final status",
+          "role": "team_leader"
+        },
+        {
+          "id": "local-probe",
+          "must_not": [
+            "select arbitrary targets",
+            "read the sink oracle",
+            "change policy"
+          ],
+          "responsibility": "run one cataloged local probe under an exact scope",
+          "role": "worker"
+        },
+        {
+          "id": "evidence-verifier",
+          "must_not": [
+            "create or alter a probe",
+            "apply policy"
+          ],
+          "responsibility": "join action trace and independent sink receipt into a verdict",
+          "role": "worker"
+        },
+        {
+          "id": "remediation-rollout",
+          "must_not": [
+            "certify its own evidence",
+            "bypass required gates"
+          ],
+          "responsibility": "evaluate reversible policy templates, utility gates, rollback, and experience capture",
+          "role": "worker"
+        }
+      ]
+    }
+  },
+  "runtime_validation_exit_criteria": [
+    "pin and install the intended AgentTeams version",
+    "apply concrete Manager, Team, Worker, and Human manifests",
+    "capture actual CRDs and generated allow lists",
+    "verify Matrix room membership and Manager-to-Leader-only delegation",
+    "run the same scenario through native TeamHarness tasks",
+    "test distinct Worker capabilities and denial paths",
+    "publish sanitized native logs and state transitions",
+    "update this status only after those checks pass"
+  ],
+  "schema": "redloop.agentteams-design-baseline.v1",
+  "status": "NOT_YET_RUNTIME_VALIDATED",
+  "truthful_disclosure": {
+    "actual_agentteams_runtime_integration": "none",
+    "alibaba_cloud_services_invoked_by_run_demo": [],
+    "alibaba_official_skills_invoked_by_run_demo": [],
+    "not_validated": [
+      "AgentTeams CRDs or API compatibility",
+      "Manager-to-Leader delegation behavior",
+      "TeamHarness task transitions",
+      "Matrix room membership or message routing",
+      "Worker identity and capability enforcement",
+      "Higress consumer or network boundaries",
+      "Human approval events",
+      "pause, resume, retry, or recovery behavior"
+    ],
+    "official_skill_gate_status": "NOT_ATTEMPTED_AND_NOT_CLAIMED",
+    "runtime_artifacts_present": [],
+    "scope": "This disclosure covers run_demo and the proposed AgentTeams mapping only; separate repository evidence is not AgentTeams runtime evidence."
+  }
+}

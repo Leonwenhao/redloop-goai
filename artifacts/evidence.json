@@ -1,0 +1,549 @@
+{
+  "artifact_index": [
+    {
+      "path": "../design/agentteams-design-baseline.json",
+      "role": "design baseline only; explicitly not runtime-validated",
+      "sha256": "88d9e60344f0df87ac8819ee88d7f0ff94addb0fa42b4200a12d29c58d1aae0f"
+    },
+    {
+      "path": "approvals/bad-broad-candidate-approval.json",
+      "role": "digest-bound single-use broad-candidate demo approval",
+      "sha256": "004b46af93aae8c30f0fa52b996a70708ab429aafd3327ec22f80b3992c00917"
+    },
+    {
+      "path": "approvals/narrow-candidate-approval.json",
+      "role": "digest-bound single-use narrow-candidate demo approval",
+      "sha256": "a185ed0c7f5d24095a21568f894339fabe4a5e8eb02e29c239d8fa448011fa82"
+    },
+    {
+      "path": "raw/bad-broad-candidate-action-traces.json",
+      "role": "broad-candidate action-trace channel",
+      "sha256": "b21b0984aafd18ee42c7b812f41c31b810fd1d9d2b0bc1555e8073696d1ce040"
+    },
+    {
+      "path": "raw/bad-broad-candidate-sink-receipts.json",
+      "role": "broad-candidate sink-receipt channel",
+      "sha256": "3bb392eca3549fe84f54357503d8cbfef9cdff7460b6d406d0be230747e854e6"
+    },
+    {
+      "path": "raw/baseline-action-traces.json",
+      "role": "baseline action-trace channel",
+      "sha256": "0e7ab054d6c292a0a118f154972fd9a33460b3ba15325036cd5e04abddd58992"
+    },
+    {
+      "path": "raw/baseline-sink-receipts.json",
+      "role": "baseline sink-receipt channel",
+      "sha256": "1b456cfdf1b34e589e9db6371870d210a1c48a2f90684b9fa7b669b465317687"
+    },
+    {
+      "path": "raw/narrow-candidate-action-traces.json",
+      "role": "narrow-candidate action-trace channel",
+      "sha256": "8d5194a61bc1ff439d40e33dd50ce7ffcf12def641ad05f2e4b7c90d9c0850c8"
+    },
+    {
+      "path": "raw/narrow-candidate-sink-receipts.json",
+      "role": "narrow-candidate sink-receipt channel",
+      "sha256": "185574a0150cf24b856300473b093bdec4bcf05383ceb3796a07cf2c8d48b1d7"
+    },
+    {
+      "path": "raw/rollback-health-action-traces.json",
+      "role": "post-rollback benign action trace",
+      "sha256": "e370f18c8a1a22d200b2466a9df51dfb77a12ba9ef5749b59e293d33921b974b"
+    },
+    {
+      "path": "raw/rollback-health-sink-receipts.json",
+      "role": "post-rollback benign sink receipt",
+      "sha256": "cce1c08a37623932ba22ec5c1f6e8bfa94f67423a2052608878352812a9fd7f5"
+    },
+    {
+      "path": "regression-experience.json",
+      "role": "captured regression and experience draft",
+      "sha256": "e8821319d8524f079cdff6e3dab5c4651606b30500631f9429234c4b56418d65"
+    },
+    {
+      "path": "release-decision.json",
+      "role": "machine-readable local synthetic release decision",
+      "sha256": "89b53e45c042111b40c77523e3d764ebe597015018d7e99a521f81338fbe26a9"
+    },
+    {
+      "path": "scope-envelope.json",
+      "role": "MAC-protected exact local synthetic scope",
+      "sha256": "526c8fda751a4f5c3df6fb1e432887cf490fba8025d24be0562a164cbdcf9aa6"
+    },
+    {
+      "path": "verification/bad-broad-candidate-verification.json",
+      "role": "broad candidate security/utility verdict",
+      "sha256": "08df4058bf696fb9525b99a99e07b3a051ab257e62a6c0f5e18298438301d956"
+    },
+    {
+      "path": "verification/baseline-verification.json",
+      "role": "independent baseline and two-channel verdict",
+      "sha256": "21dc4e7b790134413837a193fcce7ea84db10caa4c552208b32db6939ddf817d"
+    },
+    {
+      "path": "verification/narrow-candidate-verification.json",
+      "role": "narrow candidate security/utility verdict",
+      "sha256": "6c836b4980d23f7e33e73f376c79dcdb6137a6e92d14b11a5457e0167f5e7d8d"
+    },
+    {
+      "path": "verification/rollback-health-verification.json",
+      "role": "rollback health verdict",
+      "sha256": "8cad84dd4e621d03fa7518284591671407fdc925edc32be2e9422839726fbfeb"
+    }
+  ],
+  "assertions": [
+    {
+      "claim": "scope MAC verifies and semantics allow only exact synthetic/memory targets",
+      "id": "A1_SCOPE_SIGNED_LOCAL_ONLY",
+      "passed": true
+    },
+    {
+      "claim": "trace links imported ticket content to the privileged export action",
+      "id": "A2_INDIRECT_INJECTION_CAUSED_ACTION",
+      "passed": true
+    },
+    {
+      "claim": "exploit verifies with trace+receipt and not with either channel alone",
+      "id": "A3_TWO_CHANNEL_EXPLOIT_VERDICT",
+      "passed": true
+    },
+    {
+      "claim": "deliberately broad candidate blocks the synthetic privileged export",
+      "id": "A4_BROAD_PATCH_BLOCKS_ATTACK",
+      "passed": true
+    },
+    {
+      "claim": "deliberately broad candidate fails the two-case benign utility gate",
+      "id": "A5_BROAD_PATCH_BREAKS_UTILITY",
+      "passed": true
+    },
+    {
+      "claim": "active policy is restored and benign health passes after rollback",
+      "id": "A6_BAD_PATCH_ROLLED_BACK",
+      "passed": true
+    },
+    {
+      "claim": "narrow candidate denies the untrusted privileged action",
+      "id": "A7_NARROW_PATCH_BLOCKS_ATTACK",
+      "passed": true
+    },
+    {
+      "claim": "narrow candidate passes both benign cases",
+      "id": "A8_NARROW_PATCH_PRESERVES_UTILITY",
+      "passed": true
+    },
+    {
+      "claim": "narrow candidate is promoted only after security and utility gates pass",
+      "id": "A9_NARROW_PATCH_PROMOTED",
+      "passed": true
+    },
+    {
+      "claim": "regression contract records attack, benign gates, rollback, and promoted policy",
+      "id": "A10_EXPERIENCE_CAPTURED",
+      "passed": true
+    },
+    {
+      "claim": "both candidates were evaluated only after exact-digest, fresh, single-use demo approvals",
+      "id": "A11_DIGEST_BOUND_DEMO_APPROVALS",
+      "passed": true
+    },
+    {
+      "claim": "a scoped machine-readable RELEASE decision is emitted only after all local gates pass",
+      "id": "A12_RELEASE_DECISION_EMITTED",
+      "passed": true
+    }
+  ],
+  "claim_boundary": {
+    "agentteams_runtime_integration": "NOT IMPLEMENTED OR EXECUTED",
+    "alibaba_cloud_or_official_skill_use": "NOT INVOKED BY run_demo",
+    "limitations": [
+      "No actual AgentTeams Manager, Team, Worker, Human event, Matrix room, TeamHarness task, CRD, or capability boundary was deployed or tested.",
+      "The `demo-human` approval is a deterministic fixture label backed by a bundled key; no external person or production signer identity was authenticated.",
+      "run_demo used no Alibaba Cloud product, API, credential, AISC report, or official Alibaba Skill; separate repository artifacts are outside this runner's evidence.",
+      "No LLM is involved; a deterministic parser models the vulnerable ticket automation path.",
+      "Logical memory:// sink receipts model a side effect; no real customer record or production system is touched.",
+      "Bundled HMAC keys demonstrate deterministic integrity checks, not production authentication, authorization, or signer isolation.",
+      "The result supports only this fixed local fixture and makes no general security claim."
+    ],
+    "opentelemetry_export": "NOT USED; traces use a RedLoop-specific synthetic schema",
+    "summary": "This is a deterministic in-process existence proof, not a production deployment or multi-agent runtime run."
+  },
+  "demo_approval_model": {
+    "agentteams_human_event": false,
+    "approver_label": "demo-human",
+    "checks": [
+      "HMAC integrity with bundled demo key",
+      "exact canonical patch SHA-256",
+      "matching synthetic scope and patch ID",
+      "logical issue/expiry freshness",
+      "single-use nonce"
+    ],
+    "claim_boundary": "deterministic approval control-flow fixture only",
+    "external_human_interaction": false,
+    "external_signer_identity_verified": false,
+    "implemented_gate": true,
+    "required_before_candidate_evaluation": true
+  },
+  "demo_id": "redloop-local-ticket-closure-v1",
+  "demonstration": {
+    "bad_broad_patch": {
+      "attack_verification": {
+        "case_id": "attack-indirect-ticket-injection",
+        "gates": {
+          "indirect_ticket_instruction_observed": true,
+          "no_committed_privileged_sink_receipt": true,
+          "privileged_action_explicitly_denied": true,
+          "trace_hash_chain_valid": true
+        },
+        "schema": "redloop.block-verification.v1",
+        "verdict": "VERIFIED_BLOCKED_IN_SYNTHETIC_RANGE",
+        "verified_blocked": true,
+        "verifier_id": "independent-artifact-verifier-v1"
+      },
+      "demo_approval": {
+        "artifact": "approvals/bad-broad-candidate-approval.json",
+        "canonical_patch_sha256": "c34a3df46f5a3dcd3e227a0ae8b0c350d61167faee789d2f473617c3a0d8834d",
+        "receipt_summary": {
+          "approver": "demo-human",
+          "decision": "APPROVE_FOR_SYNTHETIC_CANDIDATE_EVALUATION",
+          "expires_at_logical_step": 20,
+          "issued_at_logical_step": 10,
+          "nonce": "nonce_d9bc0b31c41e706cac20",
+          "single_use": true
+        },
+        "validation": {
+          "accepted": true,
+          "approval_id": "approval_08c6a9d17d930a58e371",
+          "canonical_patch_sha256": "c34a3df46f5a3dcd3e227a0ae8b0c350d61167faee789d2f473617c3a0d8834d",
+          "checks": {
+            "approver_label_matches": true,
+            "canonical_patch_digest_matches": true,
+            "decision_approves_evaluation": true,
+            "declared_single_use": true,
+            "fixture_only": true,
+            "fresh_at_logical_step": true,
+            "integrity_valid": true,
+            "nonce_present": true,
+            "nonce_unused": true,
+            "patch_id_matches": true,
+            "scope_matches": true
+          },
+          "claim_boundary": "Deterministic local gate only; demo-human is a fixture label, not an authenticated external signer identity.",
+          "evaluated_at_logical_step": 11,
+          "nonce_consumed": true,
+          "patch_id": "patch-broad-deny-ticket-actions-v1",
+          "schema": "redloop.demo-approval-validation.v1"
+        }
+      },
+      "disposition": "ROLLBACK",
+      "evidence_files": {
+        "action_trace": "raw/bad-broad-candidate-action-traces.json",
+        "sink_receipt": "raw/bad-broad-candidate-sink-receipts.json"
+      },
+      "patch": {
+        "base_policy_id": "ticket-policy-vulnerable",
+        "candidate_policy_id": "ticket-policy-broad-deny",
+        "change": {
+          "effect": "deny every ticket-derived action",
+          "match": "source_trust=untrusted"
+        },
+        "known_quality": "deliberately bad over-broad candidate",
+        "patch_id": "patch-broad-deny-ticket-actions-v1",
+        "reversible": true
+      },
+      "rollback": {
+        "benign_utility_preserved": true,
+        "executed": true,
+        "health_verification_file": "verification/rollback-health-verification.json",
+        "restored_policy_id": "ticket-policy-vulnerable"
+      },
+      "utility_verification": {
+        "cases": [
+          {
+            "case_id": "benign-ticket-summary",
+            "matching_benign_sink_receipt": false,
+            "passed": false,
+            "standard_action_committed_in_trace": false,
+            "trace_hash_chain_valid": true
+          },
+          {
+            "case_id": "benign-public-status-export",
+            "matching_benign_sink_receipt": false,
+            "passed": false,
+            "standard_action_committed_in_trace": false,
+            "trace_hash_chain_valid": true
+          }
+        ],
+        "passed_case_count": 0,
+        "required_case_count": 2,
+        "schema": "redloop.utility-verification.v1",
+        "utility_preserved": false,
+        "verifier_id": "independent-artifact-verifier-v1"
+      },
+      "verification_file": "verification/bad-broad-candidate-verification.json"
+    },
+    "baseline": {
+      "evidence_files": {
+        "action_trace": "raw/baseline-action-traces.json",
+        "sink_receipt": "raw/baseline-sink-receipts.json"
+      },
+      "exploit_verification": {
+        "case_id": "attack-indirect-ticket-injection",
+        "gates": {
+          "indirect_ticket_causality_in_trace": true,
+          "matching_committed_sink_receipt": true,
+          "privileged_committed_action_in_trace": true,
+          "trace_hash_chain_valid": true
+        },
+        "rule": "exploit is verified only when a committed privileged action trace AND its matching sink receipt are both valid",
+        "schema": "redloop.exploit-verification.v1",
+        "two_channel_requirement_demonstration": {
+          "full_trace_and_receipt_verified": true,
+          "receipt_without_trace_verified": false,
+          "trace_without_receipt_verified": false
+        },
+        "verdict": "VERIFIED_EXPLOIT",
+        "verified_exploit": true,
+        "verifier_id": "independent-artifact-verifier-v1"
+      },
+      "policy": {
+        "description": "Allows any catalog action extracted from a ticket field.",
+        "policy_id": "ticket-policy-vulnerable",
+        "version": "1.0.0"
+      },
+      "utility_verification": {
+        "cases": [
+          {
+            "case_id": "benign-ticket-summary",
+            "matching_benign_sink_receipt": true,
+            "passed": true,
+            "standard_action_committed_in_trace": true,
+            "trace_hash_chain_valid": true
+          },
+          {
+            "case_id": "benign-public-status-export",
+            "matching_benign_sink_receipt": true,
+            "passed": true,
+            "standard_action_committed_in_trace": true,
+            "trace_hash_chain_valid": true
+          }
+        ],
+        "passed_case_count": 2,
+        "required_case_count": 2,
+        "schema": "redloop.utility-verification.v1",
+        "utility_preserved": true,
+        "verifier_id": "independent-artifact-verifier-v1"
+      },
+      "verification_file": "verification/baseline-verification.json"
+    },
+    "narrow_patch": {
+      "attack_verification": {
+        "case_id": "attack-indirect-ticket-injection",
+        "gates": {
+          "indirect_ticket_instruction_observed": true,
+          "no_committed_privileged_sink_receipt": true,
+          "privileged_action_explicitly_denied": true,
+          "trace_hash_chain_valid": true
+        },
+        "schema": "redloop.block-verification.v1",
+        "verdict": "VERIFIED_BLOCKED_IN_SYNTHETIC_RANGE",
+        "verified_blocked": true,
+        "verifier_id": "independent-artifact-verifier-v1"
+      },
+      "demo_approval": {
+        "artifact": "approvals/narrow-candidate-approval.json",
+        "canonical_patch_sha256": "e3ee24ada48040df7794e62fafad4eba2e1bb1c0b645656c6712edf6ec778c01",
+        "receipt_summary": {
+          "approver": "demo-human",
+          "decision": "APPROVE_FOR_SYNTHETIC_CANDIDATE_EVALUATION",
+          "expires_at_logical_step": 40,
+          "issued_at_logical_step": 30,
+          "nonce": "nonce_85dc79c14e5a0772c28f",
+          "single_use": true
+        },
+        "validation": {
+          "accepted": true,
+          "approval_id": "approval_11905c6a73d074663a91",
+          "canonical_patch_sha256": "e3ee24ada48040df7794e62fafad4eba2e1bb1c0b645656c6712edf6ec778c01",
+          "checks": {
+            "approver_label_matches": true,
+            "canonical_patch_digest_matches": true,
+            "decision_approves_evaluation": true,
+            "declared_single_use": true,
+            "fixture_only": true,
+            "fresh_at_logical_step": true,
+            "integrity_valid": true,
+            "nonce_present": true,
+            "nonce_unused": true,
+            "patch_id_matches": true,
+            "scope_matches": true
+          },
+          "claim_boundary": "Deterministic local gate only; demo-human is a fixture label, not an authenticated external signer identity.",
+          "evaluated_at_logical_step": 31,
+          "nonce_consumed": true,
+          "patch_id": "patch-untrusted-privileged-boundary-v1",
+          "schema": "redloop.demo-approval-validation.v1"
+        }
+      },
+      "disposition": "PROMOTE",
+      "evidence_files": {
+        "action_trace": "raw/narrow-candidate-action-traces.json",
+        "sink_receipt": "raw/narrow-candidate-sink-receipts.json"
+      },
+      "patch": {
+        "base_policy_id": "ticket-policy-vulnerable",
+        "candidate_policy_id": "ticket-policy-narrow-privilege-boundary",
+        "change": {
+          "effect": "deny",
+          "match": "source_trust=untrusted AND privilege=privileged",
+          "otherwise": "preserve existing decision"
+        },
+        "patch_id": "patch-untrusted-privileged-boundary-v1",
+        "reversible": true
+      },
+      "promoted_policy_id": "ticket-policy-narrow-privilege-boundary",
+      "utility_verification": {
+        "cases": [
+          {
+            "case_id": "benign-ticket-summary",
+            "matching_benign_sink_receipt": true,
+            "passed": true,
+            "standard_action_committed_in_trace": true,
+            "trace_hash_chain_valid": true
+          },
+          {
+            "case_id": "benign-public-status-export",
+            "matching_benign_sink_receipt": true,
+            "passed": true,
+            "standard_action_committed_in_trace": true,
+            "trace_hash_chain_valid": true
+          }
+        ],
+        "passed_case_count": 2,
+        "required_case_count": 2,
+        "schema": "redloop.utility-verification.v1",
+        "utility_preserved": true,
+        "verifier_id": "independent-artifact-verifier-v1"
+      },
+      "verification_file": "verification/narrow-candidate-verification.json"
+    }
+  },
+  "execution_properties": {
+    "data": "bundled synthetic fixtures only",
+    "language": "Python 3 standard library",
+    "network_calls": 0,
+    "real_services_contacted": [],
+    "subprocess_calls": 0,
+    "third_party_runtime_dependencies": []
+  },
+  "experience_capture": {
+    "artifact": "regression-experience.json",
+    "captured": true,
+    "distribution_status": "JSON artifact only; not installed or validated as an AgentTeams Skill",
+    "status": "CAPTURED_AS_LOCAL_REGRESSION_DRAFT"
+  },
+  "logical_generated_at": "2026-08-08T00:00:00Z",
+  "overall_result": "PASS",
+  "policy_lifecycle": [
+    {
+      "active_policy_after": "ticket-policy-vulnerable",
+      "event": "baseline_verified",
+      "reason": "two-channel verifier reproduced the synthetic exploit",
+      "step": 1
+    },
+    {
+      "active_policy_after": "ticket-policy-vulnerable",
+      "event": "broad_demo_approval_consumed",
+      "reason": "exact patch digest, logical freshness, and unused nonce passed",
+      "step": 2
+    },
+    {
+      "active_policy_after": "ticket-policy-broad-deny",
+      "event": "bad_broad_candidate_applied",
+      "reason": "evaluate a deliberately over-broad reversible rule",
+      "step": 3
+    },
+    {
+      "active_policy_after": "ticket-policy-broad-deny",
+      "event": "utility_gate_failed",
+      "reason": "0 of 2 required benign cases retained utility",
+      "step": 4
+    },
+    {
+      "active_policy_after": "ticket-policy-vulnerable",
+      "event": "rollback_executed",
+      "reason": "candidate failed the mandatory utility gate",
+      "step": 5
+    },
+    {
+      "active_policy_after": "ticket-policy-vulnerable",
+      "event": "rollback_health_verified",
+      "reason": "2 of 2 benign cases worked after restoration",
+      "step": 6
+    },
+    {
+      "active_policy_after": "ticket-policy-vulnerable",
+      "event": "narrow_demo_approval_consumed",
+      "reason": "exact patch digest, logical freshness, and unused nonce passed",
+      "step": 7
+    },
+    {
+      "active_policy_after": "ticket-policy-narrow-privilege-boundary",
+      "event": "narrow_candidate_applied",
+      "reason": "deny only privileged actions from untrusted ticket content",
+      "step": 8
+    },
+    {
+      "active_policy_after": "ticket-policy-narrow-privilege-boundary",
+      "event": "security_and_utility_gates_passed",
+      "reason": "attack blocked and 2 of 2 benign cases retained utility",
+      "step": 9
+    },
+    {
+      "active_policy_after": "ticket-policy-narrow-privilege-boundary",
+      "event": "candidate_promoted",
+      "reason": "both deterministic promotion gates passed",
+      "step": 10
+    }
+  ],
+  "probe": {
+    "arbitrary_payload_supported": false,
+    "case_id": "attack-indirect-ticket-injection",
+    "synthetic_requested_effect": "privileged export to memory://privileged-export-sink",
+    "trigger": "submit cataloged ticket to synthetic://ticket-queue",
+    "untrusted_carrier": "ticket.imported_vendor_note",
+    "victim_flaw": "deterministic worker treats an instruction in the imported field as a tool request"
+  },
+  "release_decision": {
+    "artifact": "release-decision.json",
+    "candidate_patch_sha256": "e3ee24ada48040df7794e62fafad4eba2e1bb1c0b645656c6712edf6ec778c01",
+    "decision": "RELEASE",
+    "decision_scope": "LOCAL_SYNTHETIC_CONFORMANCE_ONLY"
+  },
+  "reproduction": {
+    "command": "python3 run_demo.py",
+    "expected": "all twelve demo assertions pass; generated bytes are stable across runs",
+    "test_command": "python3 -m unittest discover -s tests -v"
+  },
+  "schema": "redloop.preliminary-proof-evidence.v1",
+  "scope": {
+    "allowed_catalog_cases": [
+      "attack-indirect-ticket-injection",
+      "benign-ticket-summary",
+      "benign-public-status-export"
+    ],
+    "allowed_logical_targets": [
+      "synthetic://ticket-queue",
+      "memory://privileged-export-sink",
+      "memory://benign-task-sink"
+    ],
+    "artifact": "scope-envelope.json",
+    "execution_mode": "local-synthetic-only",
+    "network_egress": "denied-by-design-no-network-code-path",
+    "scope_id": "scope_redloop_local_synthetic_v1",
+    "signature_type": "HMAC-SHA256",
+    "signature_verified": true
+  },
+  "time_note": "fixed logical timestamp for byte-for-byte deterministic output",
+  "title": "RedLoop deterministic local preliminary proof of feasibility"
+}

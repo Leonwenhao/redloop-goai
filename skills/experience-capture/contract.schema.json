@@ -1,0 +1,68 @@
+{
+  "$id": "https://example.invalid/redloop/experience-capture/v0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "input": {
+      "properties": {
+        "artifact_hashes": {
+          "type": "object"
+        },
+        "finding": {
+          "type": "object"
+        },
+        "promoted_policy_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "promoted_policy_digest",
+        "finding",
+        "artifact_hashes"
+      ],
+      "type": "object"
+    },
+    "output": {
+      "properties": {
+        "artifact_index": {
+          "items": {
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "capture_status": {
+          "const": "CAPTURED_AS_LOCAL_REGRESSION_DRAFT"
+        },
+        "regression_artifact": {
+          "const": "regression-experience.json"
+        }
+      },
+      "required": [
+        "capture_status",
+        "regression_artifact",
+        "artifact_index"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "input",
+    "output"
+  ],
+  "title": "experience-capture contract v0.1.0",
+  "type": "object"
+}

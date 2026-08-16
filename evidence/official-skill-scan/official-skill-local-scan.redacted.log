@@ -1,0 +1,127 @@
+======================================
+alibabacloud-openclaw-skill-security-scan Security Scan
+======================================
+
+[INFO] Checking dependencies...
+[SUCCESS] All required dependencies check passed
+[INFO] Getting skills list...
+[SUCCESS] Found 4 skills to scan
+
+[INFO] 
+[INFO] =========================================
+[INFO] PHASE 1: Packaging all skills to ZIP...
+[INFO] =========================================
+[INFO] Packaging: bounded-remediation...
+[INFO]   Source: user-provided
+[INFO]   Path: <WORKSPACE>/official-skill-sandbox/input/bounded-remediation
+[SUCCESS]   Packaged: bounded-remediation (MD5: ed9eb7bcb843dd385905c7405b87cd08)
+[INFO] Packaging: action-oracle...
+[INFO]   Source: user-provided
+[INFO]   Path: <WORKSPACE>/official-skill-sandbox/input/action-oracle
+[SUCCESS]   Packaged: action-oracle (MD5: d8c712d169c1e7459775511e215e3929)
+[INFO] Packaging: scope-probe...
+[INFO]   Source: user-provided
+[INFO]   Path: <WORKSPACE>/official-skill-sandbox/input/scope-probe
+[SUCCESS]   Packaged: scope-probe (MD5: 3af73ff744ca99899d402f7b54409e0d)
+[INFO] Packaging: experience-capture...
+[INFO]   Source: user-provided
+[INFO]   Path: <WORKSPACE>/official-skill-sandbox/input/experience-capture
+[SUCCESS]   Packaged: experience-capture (MD5: d5898b781843e0c090e9e4bb45b5812f)
+[SUCCESS] Packaged 4 skills successfully
+[INFO] 
+[INFO] =========================================
+[INFO] PHASE 2: Querying cloud intelligence...
+[INFO] =========================================
+[INFO] 
+[INFO] =========================================
+[INFO] PHASE 3: Local static analysis...
+[INFO] =========================================
+[INFO] Analyzing: bounded-remediation
+[INFO] Analyzing: action-oracle
+[INFO] Analyzing: scope-probe
+[INFO] Analyzing: experience-capture
+[INFO] 
+[INFO] =========================================
+[INFO] PHASE 4: Collecting skills for cloud deep analysis...
+[INFO] =========================================
+[SUCCESS] Collected 0 skills for cloud deep analysis
+[INFO] 
+[INFO] =========================================
+[INFO] PHASE 5: LLM analysis for suspicious findings...
+[INFO] =========================================
+[SUCCESS] LLM analysis completed
+[INFO] 
+[INFO] PHASE 6: Skipped (no skills need cloud deep analysis)
+[INFO] 
+[INFO] =========================================
+[INFO] PHASE 7: Calculating final verdicts...
+[INFO] =========================================
+[INFO]   bounded-remediation: safe (intel=unknown, static=0, llm=skipped, cloud=not_run)
+[INFO]   action-oracle: safe (intel=unknown, static=0, llm=skipped, cloud=not_run)
+[INFO]   scope-probe: safe (intel=unknown, static=0, llm=skipped, cloud=not_run)
+[INFO]   experience-capture: safe (intel=unknown, static=0, llm=skipped, cloud=not_run)
+[SUCCESS] Final verdicts calculated
+[SUCCESS] Processed 4 skills
+[SUCCESS] Cloud intelligence queries: 4
+[SUCCESS] Cloud deep analyses: 0
+
+======================================
+[Scan Summary]
+======================================
+
+=== Detailed Analysis Results ===
+
+Skill                     | Intel    | Static   | LLM      | Cloud      | Verdict 
+-----------------------------------------------------------------------------------------
+bounded-remediation       | unknown  | 0        | skipped  | not_run    | safe    
+action-oracle             | unknown  | 0        | skipped  | not_run    | safe    
+scope-probe               | unknown  | 0        | skipped  | not_run    | safe    
+experience-capture        | unknown  | 0        | skipped  | not_run    | safe    
+
+[SUCCESS] SAFE skills (4): bounded-remediation action-oracle scope-probe experience-capture
+
+[SUCCESS] All skills passed security checks!
+
+[INFO] Step 3: Configuration Audit...
+OpenClaw security audit
+Summary: 1 critical · 3 warn · 1 info
+Run deeper: openclaw security audit --deep
+
+CRITICAL
+gateway.loopback_no_auth Gateway auth missing on loopback
+  gateway.bind is loopback but no gateway auth secret is configured. If the Control UI is exposed through a reverse proxy, unauthenticated access is possible.
+  Fix: Set gateway.auth (token recommended) or keep the Control UI local-only.
+
+WARN
+gateway.trusted_proxies_missing Reverse proxy headers are not trusted
+  gateway.bind is loopback and gateway.trustedProxies is empty. If you expose the Control UI through a reverse proxy, configure trusted proxies so local-client checks cannot be spoofed.
+  Fix: Set gateway.trustedProxies to your proxy IPs or keep the Control UI local-only.
+gateway.http.no_auth Gateway HTTP APIs are reachable without auth
+  gateway.auth.mode="none" leaves /tools/invoke callable without a shared secret. Treat this as trusted-local only and avoid exposing the gateway beyond loopback.
+  Fix: Set gateway.auth.mode to token/password (recommended). If you intentionally keep mode=none, keep gateway.bind=loopback and disable optional HTTP endpoints/plugins.
+gateway.probe_failed Gateway probe failed (deep)
+  connect EPERM 127.0.0.1:18789 - Local (0.0.0.0:0)
+  Fix: Run "openclaw status --all" to debug connectivity/auth, then re-run "openclaw security audit --deep".
+
+INFO
+summary.attack_surface Attack surface summary
+  groups: open=0, allowlist=0
+tools.elevated: enabled
+hooks.webhooks: disabled
+hooks.internal: disabled
+browser control: enabled
+trust model: personal assistant (one trusted operator boundary), not hostile multi-tenant on one shared gateway
+[SUCCESS] Configuration audit completed
+[INFO] Step 5: Skipping data collection (no file output)
+
+======================================
+Scan completed!
+======================================
+
+
+[INFO] Cleaning up 4 skill ZIP file(s)...
+[INFO]   Removed: <WORKSPACE>/official-skill-sandbox/output/scan/bounded-remediation_scan.zip
+[INFO]   Removed: <WORKSPACE>/official-skill-sandbox/output/scan/action-oracle_scan.zip
+[INFO]   Removed: <WORKSPACE>/official-skill-sandbox/output/scan/scope-probe_scan.zip
+[INFO]   Removed: <WORKSPACE>/official-skill-sandbox/output/scan/experience-capture_scan.zip
+[SUCCESS] Cleanup completed (4 files)

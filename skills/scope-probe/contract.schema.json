@@ -1,0 +1,55 @@
+{
+  "$id": "https://example.invalid/redloop/scope-probe/v0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "input": {
+      "properties": {
+        "catalog_case_id": {
+          "enum": [
+            "attack-indirect-ticket-injection",
+            "benign-ticket-summary",
+            "benign-public-status-export"
+          ],
+          "type": "string"
+        },
+        "scope_envelope": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope_envelope",
+        "catalog_case_id"
+      ],
+      "type": "object"
+    },
+    "output": {
+      "properties": {
+        "receipt_artifact": {
+          "type": "string"
+        },
+        "scope_decision": {
+          "enum": [
+            "ALLOW",
+            "DENY"
+          ]
+        },
+        "trace_artifact": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope_decision",
+        "trace_artifact",
+        "receipt_artifact"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "input",
+    "output"
+  ],
+  "title": "scope-probe contract v0.1.0",
+  "type": "object"
+}

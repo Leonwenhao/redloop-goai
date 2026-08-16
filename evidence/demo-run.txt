@@ -1,0 +1,14 @@
+Sandbox: disposable copy; empty HOME; empty environment; macOS no-network profile
+Command: python3 -E -B -S run_demo.py
+
+RedLoop deterministic local proof: PASS
+  baseline exploit: VERIFIED (independent action trace + sink receipt)
+  broad patch: ROLLBACK (attack blocked; benign 0/2)
+  narrow patch: PROMOTE (attack blocked; benign 2/2)
+  approvals: 2/2 digest-bound demo approvals accepted (fixture labels only)
+  experience: CAPTURED_AS_LOCAL_REGRESSION_DRAFT
+  release gate: RELEASE (LOCAL_SYNTHETIC_CONFORMANCE_ONLY)
+  evidence: artifacts/evidence.json
+  report:   artifacts/report.html
+  disclosure: run_demo used no AgentTeams runtime or Alibaba Skill/service
+evidence/report byte-for-byte match: yes

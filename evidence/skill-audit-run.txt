@@ -1,0 +1,6 @@
+Sandbox: disposable copy; empty HOME; empty environment; macOS no-network profile
+Command: python3 -E -B -S tools/audit_skill_packages.py
+
+RedLoop Skill package audit: PASS (4 skills, 8 files, 0 findings)
+evidence/skill-package-audit.json
+skill-package-audit byte-for-byte match: yes

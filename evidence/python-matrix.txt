@@ -1,0 +1,8 @@
+Local disposable-copy compatibility check
+Command family: <python> -E -B -S run_demo.py && <python> -E -B -S -m unittest discover -s tests
+
+Python 3.11.15: demo PASS; 26 tests OK; evidence.json byte-identical to tracked output
+Python 3.12.12: demo PASS; 26 tests OK; evidence.json byte-identical to tracked output
+Python 3.14.6:  demo PASS; 26 tests OK; evidence.json byte-identical to tracked output
+
+Python 3.10 and 3.13 are covered by the pinned GitHub Actions matrix after publication; they were not locally installed for this check.

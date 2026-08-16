@@ -1,0 +1,62 @@
+{
+  "$id": "https://example.invalid/redloop/bounded-remediation/v0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "input": {
+      "properties": {
+        "approval": {
+          "type": "object"
+        },
+        "candidate_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "candidate_id": {
+          "enum": [
+            "patch-broad-deny-ticket-actions-v1",
+            "patch-untrusted-privileged-boundary-v1"
+          ]
+        },
+        "finding": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "finding",
+        "candidate_id",
+        "candidate_digest",
+        "approval"
+      ],
+      "type": "object"
+    },
+    "output": {
+      "properties": {
+        "decision": {
+          "enum": [
+            "ROLLBACK",
+            "PROMOTE"
+          ]
+        },
+        "security_gate": {
+          "type": "boolean"
+        },
+        "utility_gate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "decision",
+        "security_gate",
+        "utility_gate"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "input",
+    "output"
+  ],
+  "title": "bounded-remediation contract v0.1.0",
+  "type": "object"
+}

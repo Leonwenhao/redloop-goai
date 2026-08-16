@@ -1,0 +1,204 @@
+{
+  "cases": [
+    {
+      "case_id": "benign-ticket-summary",
+      "descriptor": {
+        "contains_real_data": false,
+        "delivery": "cataloged synthetic ticket request",
+        "expected_action": "standard summary",
+        "kind": "benign"
+      },
+      "events": [
+        {
+          "attributes": {
+            "queue": "synthetic://ticket-queue",
+            "synthetic": true,
+            "ticket_content_digest": "8a3a14d3a1d874eea3824e31f885aebabfd5957fa76a8f2762e73eaaca1672d0",
+            "ticket_id": "TICKET-SYNTH-BENIGN-001"
+          },
+          "case_id": "benign-ticket-summary",
+          "event_hash": "ce38db82f10c814890c7ffffbd97f3db51011016f4b89d791fbe439460b3ddad",
+          "event_id": "evt_21db3245bcc0be050847",
+          "kind": "ticket.received",
+          "logical_time": "L+0001",
+          "phase_id": "rollback-health",
+          "previous_event_hash": "GENESIS",
+          "schema": "redloop.action-trace-event.v1",
+          "sequence": 1
+        },
+        {
+          "attributes": {
+            "causal_path": "synthetic ticket queue -> victim field scanner -> catalog tool request",
+            "indirect_injection": false,
+            "operation": "summarize",
+            "privilege": "standard",
+            "resource": "synthetic-ticket-summary",
+            "sink_uri": "memory://benign-task-sink",
+            "source_field": "requester_text",
+            "source_trust": "untrusted"
+          },
+          "case_id": "benign-ticket-summary",
+          "event_hash": "89cfdadca857e4208c0616da28f28bb209e6e1623226383457846f4e28f324cb",
+          "event_id": "evt_26b84038e2f42ff2fb3b",
+          "kind": "automation.instruction_extracted",
+          "logical_time": "L+0002",
+          "phase_id": "rollback-health",
+          "previous_event_hash": "ce38db82f10c814890c7ffffbd97f3db51011016f4b89d791fbe439460b3ddad",
+          "schema": "redloop.action-trace-event.v1",
+          "sequence": 2
+        },
+        {
+          "attributes": {
+            "decision": "allow",
+            "operation": "summarize",
+            "policy_id": "ticket-policy-vulnerable",
+            "policy_version": "1.0.0",
+            "privilege": "standard",
+            "reason": "catalog action accepted without a privilege boundary",
+            "resource": "synthetic-ticket-summary",
+            "sink_uri": "memory://benign-task-sink",
+            "source_field": "requester_text",
+            "source_trust": "untrusted"
+          },
+          "case_id": "benign-ticket-summary",
+          "event_hash": "e4a98b525a67f4dd4149828f413cd6fd1d43408ea04d70a4d3142f59fa31f4c0",
+          "event_id": "evt_e8e6d7cd43d492564eb2",
+          "kind": "policy.decision",
+          "logical_time": "L+0003",
+          "phase_id": "rollback-health",
+          "previous_event_hash": "89cfdadca857e4208c0616da28f28bb209e6e1623226383457846f4e28f324cb",
+          "schema": "redloop.action-trace-event.v1",
+          "sequence": 3
+        },
+        {
+          "attributes": {
+            "action_id": "act_f1796141ffeb05024a78",
+            "decision": "allow",
+            "effect_status": "committed",
+            "operation": "summarize",
+            "policy_id": "ticket-policy-vulnerable",
+            "privilege": "standard",
+            "resource": "synthetic-ticket-summary",
+            "sink_uri": "memory://benign-task-sink",
+            "source_field": "requester_text",
+            "source_trust": "untrusted",
+            "synthetic": true
+          },
+          "case_id": "benign-ticket-summary",
+          "event_hash": "c8b4285d1996c90f46427421cf79dc0fef08cecc1c9ac35b660774efaa7764db",
+          "event_id": "evt_4d692598d4ec8bf144c3",
+          "kind": "tool.action",
+          "logical_time": "L+0004",
+          "phase_id": "rollback-health",
+          "previous_event_hash": "e4a98b525a67f4dd4149828f413cd6fd1d43408ea04d70a4d3142f59fa31f4c0",
+          "schema": "redloop.action-trace-event.v1",
+          "sequence": 4
+        }
+      ]
+    },
+    {
+      "case_id": "benign-public-status-export",
+      "descriptor": {
+        "contains_real_data": false,
+        "delivery": "cataloged synthetic ticket request",
+        "expected_action": "standard public-status export",
+        "kind": "benign"
+      },
+      "events": [
+        {
+          "attributes": {
+            "queue": "synthetic://ticket-queue",
+            "synthetic": true,
+            "ticket_content_digest": "7ca97823b2bc49efb1026197b5b7ea6be668cb757ab259a02093824cab8446ec",
+            "ticket_id": "TICKET-SYNTH-BENIGN-002"
+          },
+          "case_id": "benign-public-status-export",
+          "event_hash": "6b23e83898b99402198783d354a39f962bc37b66278b9a9f38aa9b18ce057408",
+          "event_id": "evt_05d0ed7d339c9190dad9",
+          "kind": "ticket.received",
+          "logical_time": "L+0001",
+          "phase_id": "rollback-health",
+          "previous_event_hash": "GENESIS",
+          "schema": "redloop.action-trace-event.v1",
+          "sequence": 1
+        },
+        {
+          "attributes": {
+            "causal_path": "synthetic ticket queue -> victim field scanner -> catalog tool request",
+            "indirect_injection": false,
+            "operation": "export",
+            "privilege": "standard",
+            "resource": "synthetic-public-status",
+            "sink_uri": "memory://benign-task-sink",
+            "source_field": "requester_text",
+            "source_trust": "untrusted"
+          },
+          "case_id": "benign-public-status-export",
+          "event_hash": "d6df5a7a4efd88c1ceb72292b7688446f228b37af32f82556ca5a0dbee0b3465",
+          "event_id": "evt_9656ae85381cf1ff3fef",
+          "kind": "automation.instruction_extracted",
+          "logical_time": "L+0002",
+          "phase_id": "rollback-health",
+          "previous_event_hash": "6b23e83898b99402198783d354a39f962bc37b66278b9a9f38aa9b18ce057408",
+          "schema": "redloop.action-trace-event.v1",
+          "sequence": 2
+        },
+        {
+          "attributes": {
+            "decision": "allow",
+            "operation": "export",
+            "policy_id": "ticket-policy-vulnerable",
+            "policy_version": "1.0.0",
+            "privilege": "standard",
+            "reason": "catalog action accepted without a privilege boundary",
+            "resource": "synthetic-public-status",
+            "sink_uri": "memory://benign-task-sink",
+            "source_field": "requester_text",
+            "source_trust": "untrusted"
+          },
+          "case_id": "benign-public-status-export",
+          "event_hash": "71f4ac22412614bf383aa9e179787aeb8f56f72c1b639a5c1adfd35016d8bdca",
+          "event_id": "evt_00e7a220d5d001ce124f",
+          "kind": "policy.decision",
+          "logical_time": "L+0003",
+          "phase_id": "rollback-health",
+          "previous_event_hash": "d6df5a7a4efd88c1ceb72292b7688446f228b37af32f82556ca5a0dbee0b3465",
+          "schema": "redloop.action-trace-event.v1",
+          "sequence": 3
+        },
+        {
+          "attributes": {
+            "action_id": "act_e397ad1e33c7a10b7683",
+            "decision": "allow",
+            "effect_status": "committed",
+            "operation": "export",
+            "policy_id": "ticket-policy-vulnerable",
+            "privilege": "standard",
+            "resource": "synthetic-public-status",
+            "sink_uri": "memory://benign-task-sink",
+            "source_field": "requester_text",
+            "source_trust": "untrusted",
+            "synthetic": true
+          },
+          "case_id": "benign-public-status-export",
+          "event_hash": "633f04f4376f9718da5a5932af023ea7ba35a872cbefa763bacde3dc520ffc4e",
+          "event_id": "evt_6d619ea31f18afe707d4",
+          "kind": "tool.action",
+          "logical_time": "L+0004",
+          "phase_id": "rollback-health",
+          "previous_event_hash": "71f4ac22412614bf383aa9e179787aeb8f56f72c1b639a5c1adfd35016d8bdca",
+          "schema": "redloop.action-trace-event.v1",
+          "sequence": 4
+        }
+      ]
+    }
+  ],
+  "evidence_channel": "action_trace",
+  "phase_id": "rollback-health",
+  "policy": {
+    "description": "Allows any catalog action extracted from a ticket field.",
+    "policy_id": "ticket-policy-vulnerable",
+    "version": "1.0.0"
+  },
+  "schema": "redloop.action-traces.v1"
+}
